@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>944778b5-a672-4804-a2aa-a290f1ade9bd</UserSecretsId>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Exclude test project files from main project compilation -->
+    <Compile Remove="MyBlazorApp.Tests/**" />
+    <Content Remove="MyBlazorApp.Tests/**" />
+    <EmbeddedResource Remove="MyBlazorApp.Tests/**" />
+    <None Remove="MyBlazorApp.Tests/**" />
+    <!-- helpers/ obsahuje iba vzory na kopírovanie (napr. MyTests.cs), nie sú súčasťou aplikácie -->
+    <Compile Remove="helpers/**" />
+    <Content Remove="helpers/**" />
+    <EmbeddedResource Remove="helpers/**" />
+    <None Remove="helpers/**" />
+  </ItemGroup>
+
+</Project>

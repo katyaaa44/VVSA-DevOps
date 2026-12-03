@@ -1,0 +1,70 @@
+{
+  "status": "Succeeded",
+  "error": null,
+  "changes": [
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-fmfi-devops-priezvisko/providers/Microsoft.Web/sites/fmfi-devops-priezvisko-2026",
+      "changeType": "Modify",
+      "unsupportedReason": null,
+      "delta": [
+        {
+          "path": "properties.httpsOnly",
+          "propertyChangeType": "Modify",
+          "before": false,
+          "after": true,
+          "children": null
+        },
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "before": null,
+          "after": null,
+          "children": [
+            {
+              "path": "environment",
+              "propertyChangeType": "Modify",
+              "before": "test-v-portali",
+              "after": "dev",
+              "children": null
+            }
+          ]
+        },
+        {
+          "path": "properties.siteConfig.localMySqlEnabled",
+          "propertyChangeType": "NoEffect",
+          "before": false,
+          "after": null,
+          "children": null
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-fmfi-devops-priezvisko/providers/Microsoft.Web/serverfarms/plan-fmfi-devops-priezvisko-2026",
+      "changeType": "Modify",
+      "unsupportedReason": null,
+      "delta": [
+        {
+          "path": "properties.perSiteScaling",
+          "propertyChangeType": "NoEffect",
+          "before": false,
+          "after": null,
+          "children": null
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-fmfi-devops-priezvisko/providers/Microsoft.Web/sites/fmfi-devops-priezvisko-2026/config/web",
+      "changeType": "Modify",
+      "unsupportedReason": null,
+      "delta": [
+        {
+          "path": "properties.ftpsState",
+          "propertyChangeType": "Modify",
+          "before": "FtpsOnly",
+          "after": "Disabled",
+          "children": null
+        }
+      ]
+    }
+  ]
+}

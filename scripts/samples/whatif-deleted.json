@@ -1,0 +1,12 @@
+{
+  "status": "Succeeded",
+  "error": null,
+  "changes": [
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-fmfi-devops-priezvisko/providers/Microsoft.Web/sites/fmfi-devops-priezvisko-2026",
+      "changeType": "Create",
+      "unsupportedReason": null,
+      "delta": null
+    }
+  ]
+}
