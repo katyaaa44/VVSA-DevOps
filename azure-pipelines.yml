@@ -44,3 +44,35 @@ stages:
           - publish: $(Build.SourcesDirectory)/scripts
             artifact: scripts
             displayName: Publish scripts artifact
+  
+  - stage: deploy_dev
+    displayName: deploy-dev
+    dependsOn: build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    variables:
+      - group: db
+    jobs:
+      - deployment: deploy_app
+        displayName: Deploy to Azure
+        environment: dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: Deploy Bicep infrastructure
+                  inputs:
+                    azureSubscription: 'vvsa-azure-dev-students'
+                    scriptType: pscore
+                    scriptLocation: scriptPath
+                    scriptPath: '$(Pipeline.Workspace)/scripts/Deploy-Infra.ps1'
+                    arguments: '-ParametersFile "$(Pipeline.Workspace)/infra/main.dev.bicepparam" -Location swedencentral'
+
+                - task: AzureWebApp@1
+                  displayName: Deploy Blazor app
+                  inputs:
+                    azureSubscription: 'vvsa-azure-dev-students'
+                    appType: webAppLinux
+                    appName: '$(webAppName)'
+                    package: '$(Pipeline.Workspace)/app'
+                    appSettings: '-ConnectionStrings__Whiyes5o "$(DbConnectionString)"'
